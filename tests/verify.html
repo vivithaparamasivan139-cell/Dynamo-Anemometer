@@ -66,12 +66,17 @@
 
         const covered = new Set();
         cfg.calibrationGroups.forEach((g) => {
+          assert(g.deadline > 0 && g.deadline <= cfg.timeLimit, `Level ${lvl} group ${g.name} deadline ${g.deadline} <= timeLimit ${cfg.timeLimit}`);
           g.stationIndexes.forEach((idx) => {
             assert(idx >= 0 && idx < stationCount, `Level ${lvl} group ${g.name} index ${idx} in range`);
             covered.add(idx);
           });
         });
         assert(covered.size === stationCount, `Level ${lvl} all ${stationCount} stations covered by calibration groups`);
+        assert(
+          cfg.playerStart && cfg.playerStart.x >= 12 && cfg.playerStart.x <= 1240 && cfg.playerStart.y >= 34 && cfg.playerStart.y <= 548,
+          `Level ${lvl} playerStart within chamber bounds`
+        );
 
         if (lvl === 1) {
           assert(!cfg.torqueSpikes.enabled, "Level 1 is calm (torque spikes disabled)");
