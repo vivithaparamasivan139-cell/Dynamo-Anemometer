@@ -2020,13 +2020,13 @@
       ctx.textAlign = "left";
 
       ctx.fillStyle = "#e3c782";
-      ctx.font = `700 ${count >= 3 ? 16 : 19}px Segoe UI, sans-serif`;
+      ctx.font = `700 ${count >= 3 ? 14 : 19}px Segoe UI, sans-serif`;
       ctx.fillText(`${metrics.average.toFixed(1)} m/s`, x + 13, y + 43);
       ctx.fillStyle = "#aab5a8";
       ctx.font = "9px Segoe UI, sans-serif";
       ctx.fillText(
         count >= 3 ? `GOAL ${group.targetWindSpeed.toFixed(0)} · Δ${metrics.spread.toFixed(1)}` : `GOAL ${group.targetWindSpeed.toFixed(1)}  ·  Δ ${metrics.spread.toFixed(1)}`,
-        x + (count >= 3 ? 90 : 116),
+        x + (count >= 3 ? 96 : 116),
         y + 41
       );
 
@@ -2055,10 +2055,11 @@
         x + 13,
         y + 62
       );
-      const barStart = count >= 3 ? 105 : 152;
+      const barStart = count >= 3 ? 102 : 152;
       const barWidth = width - barStart - 13;
+      const groupFillW = Math.max(0, Math.min(barWidth, barWidth * group.progress));
       roundedRect(x + barStart, y + 55, barWidth, 6, 3, "#273633");
-      roundedRect(x + barStart, y + 55, barWidth * group.progress, 6, 3, color);
+      roundedRect(x + barStart, y + 55, groupFillW, 6, 3, color);
     });
   }
 
