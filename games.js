@@ -2206,7 +2206,7 @@
       ctx.fillStyle = "#78867e";
       ctx.font = "9px Segoe UI, sans-serif";
       ctx.fillText("Q / R AIRFLOW   ·   Z / C ALIGNMENT", x + 13, y + 74);
-      if (level === 2) {
+      if (level > 1) {
         ctx.fillStyle = "#94a69b";
         ctx.fillText("S / ↓  DROP THROUGH DECK", x + 13, y + 96);
       }
