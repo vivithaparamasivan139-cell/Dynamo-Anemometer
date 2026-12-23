@@ -165,12 +165,19 @@
         { x: 1218, y: 446, height: 112, phase: 3.1, stationIndex: 3 },
         { x: 432, y: 212, height: 88, phase: 0.9, stationIndex: 2 }
       ],
+      pipes: [
+        { x: 0, y: 99, w: 1280, h: 17, color: "#56615a" },
+        { x: 329, y: 172, w: 690, h: 12, color: "#78806b" },
+        { x: 441, y: 180, w: 17, h: 154, color: "#687566" },
+        { x: 1007, y: 116, w: 17, h: 108, color: "#606f67" },
+        { x: 590, y: 366, w: 585, h: 12, color: "#687566" }
+      ],
       pipeFlows: [
         { x1: 45, y1: 107, x2: 1235, y2: 107, speed: 44 },
         { x1: 335, y1: 178, x2: 1005, y2: 178, speed: 34 },
         { x1: 449, y1: 188, x2: 449, y2: 330, vertical: true, speed: 30 },
         { x1: 1015, y1: 122, x2: 1015, y2: 220, vertical: true, speed: 36 },
-        { x1: 616, y1: 372, x2: 1265, y2: 372, speed: 42 }
+        { x1: 616, y1: 372, x2: 1170, y2: 372, speed: 42 }
       ],
       intakeStreams: [
         { x: 180, topY: 536, bottomY: 585, width: 22, stationIndex: 0 },
