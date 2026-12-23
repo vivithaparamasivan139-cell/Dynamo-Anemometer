@@ -6,9 +6,17 @@
 </head>
 <body>
   <pre id="results">Running...</pre>
+  <canvas id="game" width="1280" height="720" hidden></canvas>
+  <script>
+    window.__verifyRuntimeErrors = [];
+    window.addEventListener("error", (e) => {
+      window.__verifyRuntimeErrors.push(e.message || String(e));
+    });
+  </script>
   <script src="../src/levels.js"></script>
   <script src="../src/particles.js"></script>
   <script src="../src/audio.js"></script>
+  <script src="../games.js"></script>
   <script>
     (() => {
       const levels = window.DYNAMO_LEVELS;
@@ -143,6 +151,13 @@
       assert(window.DynamoAudio.toggleMute() === !initialMute, "DynamoAudio toggleMute flips mute state");
       window.DynamoAudio.playVictory();
       assert(window.DynamoAudio.toggleMute() === initialMute, "DynamoAudio toggleMute restores mute state");
+
+      // Smoke test live games.js boot and level switching across 1-4
+      ["Digit1", "Digit2", "Digit3", "Digit4", "KeyH", "KeyH", "KeyM", "KeyM", "KeyX"].forEach((code) => {
+        window.dispatchEvent(new KeyboardEvent("keydown", { code }));
+        window.dispatchEvent(new KeyboardEvent("keyup", { code }));
+      });
+      assert(window.__verifyRuntimeErrors.length === 0, `games.js runtime and level switching errors: ${window.__verifyRuntimeErrors.length}`);
 
       const summary = `TESTS COMPLETED: ${failures} FAILURES\n` + out.join("\n");
       document.getElementById("results").textContent = summary;

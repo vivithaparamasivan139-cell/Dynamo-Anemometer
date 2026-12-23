@@ -33,5 +33,5 @@ A 2D physics-driven platformer set inside hydroelectric turbine pits. Angle cup 
 
 ## Running & Verification
 
-- Open `index.html` directly in any modern browser (supports `?level=1` through `?level=4`).
-- Open `tests/verify.html` in a browser to run the automated level geometry, station coverage, and platform reachability suite (`0 FAILURES`).
+- Open `index.html` directly in any modern browser (supports `?level=1` through `?level=4`, keyboard controls, and clickable HUD/completion buttons).
+- Open `tests/verify.html` in a browser to run the automated level geometry, station coverage, platform reachability, module unit tests, and `games.js` runtime smoke suite (`0 FAILURES`).
