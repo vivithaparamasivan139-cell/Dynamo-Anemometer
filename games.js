@@ -1501,10 +1501,11 @@
 
     const barX = outX + 58;
     const barW = outW - 72;
+    const outputFillW = Math.max(0, Math.min(barW, (output / 100) * barW + Math.sin(elapsed * 0.6) * 2));
     roundedRect(barX, outY + 31, barW, 8, 4, "#2c3b39");
-    roundedRect(barX, outY + 31, Math.min(barW, (output / 100) * barW) + Math.sin(elapsed * 0.6) * 2, 8, 4, "#b28c58");
+    roundedRect(barX, outY + 31, outputFillW, 8, 4, "#b28c58");
 
-    if (level === 2) {
+    if (level > 1) {
       const mw = (totalWind * 1.45).toFixed(1);
       const hz = (59.2 + (output / 100) * 0.8).toFixed(1);
       ctx.fillStyle = "#c8d3c3";
