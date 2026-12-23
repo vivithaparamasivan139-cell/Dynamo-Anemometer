@@ -2434,11 +2434,16 @@
       const dirArrow = Math.abs(nextCy - playerCy) > 70
         ? (nextCy < playerCy ? "▲ ASCEND TO" : "▼ DESCEND TO")
         : (nextCx < player.x ? "◀ HEAD WEST TO" : "▶ HEAD EAST TO");
+      const sectionLabel = String(next.section || "").replace(/_/g, " ");
       return {
         remaining,
-        routeText: `${dirArrow} ${next.station.shortName} (${next.section})`,
+        routeText: `${dirArrow} ${next.station.shortName} (${sectionLabel})`,
         routeColor: "#d28b68",
-        nextAnchor: { x: Math.max(80, Math.min(WIDTH - 80, nextCx)), y: Math.max(150, nextCy - 36), label: `${next.station.shortName}` }
+        nextAnchor: {
+          x: Math.max(80, Math.min(WIDTH - 80, nextCx)),
+          y: Math.max(150, Math.min(HEIGHT - 120, nextCy - 36)),
+          label: `${next.station.shortName}`
+        }
       };
     }
 
