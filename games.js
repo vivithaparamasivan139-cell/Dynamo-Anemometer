@@ -200,6 +200,7 @@
       : 0;
     torqueCycle.totalSpikes = 0;
     torqueCycle.dampenedCount = 0;
+    showGuide = false;
     if (particles) particles.clear();
     keys.clear();
     document.title = config.pageTitle;
@@ -3140,7 +3141,7 @@
         });
         particles.update(delta);
       }
-    } else if (gameState === "generatorStarting") {
+    } else if (gameState === "generatorStarting" && !showGuide) {
       generatorActivationTime = Math.min(generatorActivationDuration, generatorActivationTime + delta);
       equipment.forEach((station) => {
         station.rotation += station.windSpeed * delta * (0.22 + generatorActivationTime * 0.8);
