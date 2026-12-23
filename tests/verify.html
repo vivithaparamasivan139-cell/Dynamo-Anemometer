@@ -126,6 +126,24 @@
         });
       });
 
+      // Unit tests for DynamoParticles safety guards
+      window.DynamoParticles.clear();
+      window.DynamoParticles.spawn(null);
+      window.DynamoParticles.spawn({ x: NaN, y: 100 });
+      assert(window.DynamoParticles.items.length === 0, "DynamoParticles ignores invalid spawn coordinates");
+      window.DynamoParticles.emitBurst(100, 100, 5);
+      assert(window.DynamoParticles.items.length === 5, "DynamoParticles emitBurst spawns 5 particles");
+      window.DynamoParticles.update(0.1);
+      assert(window.DynamoParticles.items.length === 5, "DynamoParticles update advances active particles");
+      window.DynamoParticles.clear();
+      assert(window.DynamoParticles.items.length === 0, "DynamoParticles clear empties active list");
+
+      // Unit tests for DynamoAudio mute toggle & tone safety
+      const initialMute = window.DynamoAudio.muted;
+      assert(window.DynamoAudio.toggleMute() === !initialMute, "DynamoAudio toggleMute flips mute state");
+      window.DynamoAudio.playVictory();
+      assert(window.DynamoAudio.toggleMute() === initialMute, "DynamoAudio toggleMute restores mute state");
+
       const summary = `TESTS COMPLETED: ${failures} FAILURES\n` + out.join("\n");
       document.getElementById("results").textContent = summary;
       document.title = failures === 0 ? "PASS" : "FAIL";
