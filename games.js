@@ -2849,6 +2849,7 @@
       player.grounded = false;
       player.coyoteTimer = 0;
       player.jumpBufferTimer = 0;
+      player.dropThroughTimer = 0;
       if (audio) audio.playJump();
     }
 
