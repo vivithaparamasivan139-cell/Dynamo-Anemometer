@@ -5,6 +5,7 @@
     constructor() {
       this.ctx = null;
       this.muted = false;
+      this.pendingTimers = new Set();
     }
 
     ensureContext() {
@@ -24,8 +25,23 @@
       return this.ctx;
     }
 
+    clearScheduledTones() {
+      this.pendingTimers.forEach((id) => clearTimeout(id));
+      this.pendingTimers.clear();
+    }
+
+    scheduleTone(delayMs, freq, duration, type, gainVal) {
+      if (this.muted) return;
+      const id = setTimeout(() => {
+        this.pendingTimers.delete(id);
+        this.tone(freq, duration, type, gainVal);
+      }, delayMs);
+      this.pendingTimers.add(id);
+    }
+
     toggleMute() {
       this.muted = !this.muted;
+      if (this.muted) this.clearScheduledTones();
       return this.muted;
     }
 
@@ -85,7 +101,7 @@
 
     playGroupLock() {
       this.tone(523.25, 0.12, "triangle", 0.07);
-      setTimeout(() => this.tone(659.25, 0.18, "triangle", 0.07), 75);
+      this.scheduleTone(75, 659.25, 0.18, "triangle", 0.07);
     }
 
     playShadowHit() {
@@ -95,7 +111,7 @@
     playVictory() {
       const notes = [392.0, 493.88, 587.33, 783.99];
       notes.forEach((n, idx) => {
-        setTimeout(() => this.tone(n, 0.28, "triangle", 0.07), idx * 90);
+        this.scheduleTone(idx * 90, n, 0.28, "triangle", 0.07);
       });
     }
   }
