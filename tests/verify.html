@@ -47,6 +47,22 @@
 
         const stationCount = cfg.towers.length + cfg.standaloneRotors.length;
         assert(stationCount >= 3, `Level ${lvl} has ${stationCount} stations`);
+        assert(cfg.towerSettings.length === cfg.towers.length, `Level ${lvl} towerSettings matches towers count`);
+
+        [
+          ["coilAssemblies", cfg.coilAssemblies],
+          ["flywheels", cfg.flywheels],
+          ["beltDrives", cfg.beltDrives],
+          ["pistons", cfg.pistons],
+          ["intakeStreams", cfg.intakeStreams]
+        ].forEach(([propName, items]) => {
+          (items || []).forEach((item, idx) => {
+            assert(
+              Number.isInteger(item.stationIndex) && item.stationIndex >= 0 && item.stationIndex < stationCount,
+              `Level ${lvl} ${propName}[${idx}] stationIndex ${item.stationIndex} in range`
+            );
+          });
+        });
 
         const covered = new Set();
         cfg.calibrationGroups.forEach((g) => {
