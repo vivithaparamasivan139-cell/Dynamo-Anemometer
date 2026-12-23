@@ -4,7 +4,8 @@
   const WIDTH = 1280;
   const HEIGHT = 720;
   const canvas = document.getElementById("game");
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas ? canvas.getContext("2d") : null;
+  if (!canvas || !ctx) return;
   const keys = new Set();
 
   const calibrationDuration = 2.5;
@@ -246,8 +247,14 @@
   }
 
   function roundedRect(x, y, w, h, r, fill, stroke) {
+    if (w <= 0 || h <= 0) return;
+    const safeR = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
-    ctx.roundRect(x, y, w, h, r);
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(x, y, w, h, safeR);
+    } else {
+      ctx.rect(x, y, w, h);
+    }
     if (fill) {
       ctx.fillStyle = fill;
       ctx.fill();
