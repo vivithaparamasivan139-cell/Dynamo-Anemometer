@@ -2542,12 +2542,14 @@
     const y = 608;
     const w = 264;
     const h = 76;
+    const mapTitle = (LEVEL_CONFIGS[level] && LEVEL_CONFIGS[level].mapTitle) || "CHAMBER MAP  ·  SPLIT-LANE ROUTES";
     roundedRect(x, y, w, h, 7, "rgba(12, 21, 25, 0.9)", "rgba(164, 177, 151, 0.42)");
     ctx.fillStyle = "#d3b77b";
     ctx.fillRect(x, y, 4, h);
+    ctx.textAlign = "left";
     ctx.fillStyle = "#b8c7b8";
     ctx.font = "700 8px Segoe UI, sans-serif";
-    ctx.fillText("CHAMBER MAP  ·  SPLIT-LANE ROUTES", x + 12, y + 13);
+    ctx.fillText(mapTitle, x + 12, y + 13);
 
     // Schematic chamber frame
     const mapX = x + 14;
@@ -2678,6 +2680,7 @@
     ctx.fillStyle = ui.accent;
     ctx.fillRect(x, y, 4, h);
 
+    ctx.textAlign = "left";
     ctx.fillStyle = ui.accent;
     ctx.font = "700 9px Segoe UI, sans-serif";
     ctx.fillText(ui.label, x + 14, y + 17);
@@ -2703,6 +2706,7 @@
       roundedRect(x, y, w, h, 5, "rgba(14, 23, 27, 0.86)", "rgba(157, 201, 138, 0.35)");
       ctx.fillStyle = "#9dc98a";
       ctx.fillRect(x, y, 4, h);
+      ctx.textAlign = "left";
       ctx.font = "700 8px Segoe UI, sans-serif";
       ctx.fillText("COIL TORQUE: CALM SECTOR", x + 12, y + 16);
       ctx.textAlign = "right";
@@ -2736,6 +2740,7 @@
     roundedRect(x, y, w, h, 5, bg, border);
     ctx.fillStyle = accent;
     ctx.fillRect(x, y, 4, h);
+    ctx.textAlign = "left";
     ctx.font = "700 8px Segoe UI, sans-serif";
     ctx.fillText(label, x + 12, y + 16);
     ctx.textAlign = "right";
@@ -2767,6 +2772,7 @@
     ctx.fillStyle = guidance.routeColor;
     ctx.fillRect(x, y, 4, h);
 
+    ctx.textAlign = "left";
     ctx.fillStyle = "#b8c7b8";
     ctx.font = "700 8px Segoe UI, sans-serif";
     ctx.fillText(`OBJECTIVE TRACKER  ·  ${calibratedCount}/${equipment.length} READY`, x + 12, y + 15);
