@@ -12,7 +12,11 @@
       if (!this.ctx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
-        this.ctx = new AudioCtx();
+        try {
+          this.ctx = new AudioCtx();
+        } catch (_) {
+          return null;
+        }
       }
       if (this.ctx.state === "suspended") {
         this.ctx.resume().catch(() => {});
@@ -28,20 +32,27 @@
     tone(freq, duration, type = "sine", gainVal = 0.08, endFreq = null) {
       const ctx = this.ensureContext();
       if (!ctx) return;
+      const safeDuration = Math.max(0.01, Number(duration) || 0.05);
+      const safeGain = Math.max(0.002, Number(gainVal) || 0.05);
+      const safeFreq = Math.max(20, Number(freq) || 220);
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.setValueAtTime(safeFreq, now);
       if (endFreq !== null) {
-        osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + safeDuration);
       }
-      gain.gain.setValueAtTime(gainVal, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      gain.gain.setValueAtTime(safeGain, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + safeDuration);
       osc.connect(gain);
       gain.connect(ctx.destination);
+      osc.onended = () => {
+        osc.disconnect();
+        gain.disconnect();
+      };
       osc.start(now);
-      osc.stop(now + duration);
+      osc.stop(now + safeDuration);
     }
 
     playRotorClick(aligned = false) {
