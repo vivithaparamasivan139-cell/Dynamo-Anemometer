@@ -69,8 +69,9 @@
     }
 
     emitWindStream(x, y, angleDeg, speedRatio) {
+      const clampedRatio = Number.isFinite(speedRatio) ? Math.max(0, Math.min(1, speedRatio)) : 0;
       const rad = (angleDeg * Math.PI) / 180;
-      const speed = 38 + speedRatio * 55;
+      const speed = 38 + clampedRatio * 55;
       const spread = (Math.random() - 0.5) * 14;
       const px = x - Math.cos(rad) * 26 + Math.sin(rad) * spread;
       const py = y - Math.sin(rad) * 26 - Math.cos(rad) * spread;
@@ -79,9 +80,9 @@
         y: py,
         vx: Math.cos(rad) * speed,
         vy: Math.sin(rad) * speed,
-        size: 1.6 + speedRatio * 1.2,
+        size: 1.6 + clampedRatio * 1.2,
         life: 0.38 + Math.random() * 0.18,
-        color: speedRatio > 0.75 ? "#9dc98a" : "#d8c488",
+        color: clampedRatio > 0.75 ? "#9dc98a" : "#d8c488",
         gravity: 0,
         kind: "wind"
       });
@@ -102,6 +103,7 @@
     }
 
     update(delta) {
+      if (!Number.isFinite(delta) || delta <= 0) return;
       for (let i = this.items.length - 1; i >= 0; i -= 1) {
         const p = this.items[i];
         p.life -= delta;
@@ -116,7 +118,9 @@
     }
 
     draw(ctx) {
+      if (!ctx || this.items.length === 0) return;
       ctx.save();
+      ctx.lineCap = "round";
       for (let i = 0; i < this.items.length; i += 1) {
         const p = this.items[i];
         const alpha = Math.max(0, Math.min(1, p.life / p.maxLife));
