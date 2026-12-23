@@ -1697,7 +1697,7 @@
 
     const ratio = Math.max(0, Math.min(1, timeRemaining / Math.max(totalTimeLimit, 1)));
     roundedRect(x + 12, y + 54, w - 24, 6, 3, "#273633");
-    roundedRect(x + 12, y + 54, (w - 24) * ratio, 6, 3, accent);
+    roundedRect(x + 12, y + 54, Math.max(0, (w - 24) * ratio), 6, 3, accent);
 
     if (isWarning) {
       ctx.fillStyle = accent;
@@ -1817,8 +1817,9 @@
 
         const barX = x + 112;
         const barWidth = 94;
+        const fillW = Math.max(0, Math.min(barWidth, (station.windSpeed / 30) * barWidth));
         roundedRect(barX, rowY - 7, barWidth, 6, 3, "#273633");
-        roundedRect(barX, rowY - 7, station.windSpeed / 30 * barWidth, 6, 3,
+        roundedRect(barX, rowY - 7, fillW, 6, 3,
           aligned ? "#9dc98a" : "#c98768");
         ctx.fillStyle = "#849187";
         ctx.font = "8px Segoe UI, sans-serif";
@@ -1882,8 +1883,9 @@
 
         const barX = x + 68;
         const barW = 134;
+        const fillW = Math.max(0, Math.min(barW, (station.windSpeed / 30) * barW));
         roundedRect(barX, cursorY - 6, barW, 5, 2.5, "#273633");
-        roundedRect(barX, cursorY - 6, Math.min(barW, (station.windSpeed / 30) * barW), 5, 2.5,
+        roundedRect(barX, cursorY - 6, fillW, 5, 2.5,
           rowReady ? "#9dc98a" : (aligned ? "#d2ae6c" : "#c98768"));
 
         // Golden tick mark indicating the lane's target wind speed on the bar
@@ -1974,7 +1976,8 @@
     }
 
     roundedRect(x + 14, y + barOffsetY, width - 28, 6, 3, "#283633");
-    roundedRect(x + 14, y + barOffsetY, (width - 28) * calibrationProgress, 6, 3, statusColor);
+    const footerFillW = Math.max(0, Math.min(width - 28, (width - 28) * calibrationProgress));
+    roundedRect(x + 14, y + barOffsetY, footerFillW, 6, 3, statusColor);
     ctx.fillStyle = statusColor;
     ctx.font = "700 8px Segoe UI, sans-serif";
     ctx.fillText(status, x + 14, y + textOffsetY);
@@ -2286,7 +2289,7 @@
     ctx.fillText("C", buttons.rotateRight.x + 10, buttons.rotateRight.y + 35);
 
     roundedRect(x + 13, y + 149, 209, 5, 3, "#273633");
-    const fillWidth = nearby.windSpeed / 30 * 209;
+    const fillWidth = Math.max(0, Math.min(209, (nearby.windSpeed / 30) * 209));
     roundedRect(x + 13, y + 149, fillWidth, 5, 3, "#c2945a");
   }
 
