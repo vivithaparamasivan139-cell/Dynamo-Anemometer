@@ -1375,6 +1375,11 @@
     return { x: 545, y: 408, w: 190, h: 36 };
   }
 
+  function getVictoryActionButton() {
+    const boxY = level === 4 ? 248 : 260;
+    return { x: 530, y: boxY + (level === 4 ? 154 : 130), w: 220, h: 34 };
+  }
+
   function formatCountdown(seconds) {
     const clamped = Math.max(0, seconds);
     if (clamped < 10) return `${clamped.toFixed(1)}s`;
@@ -2151,8 +2156,8 @@
       dampened: torqueCycle.dampenedCount,
       spikes: torqueCycle.totalSpikes
     };
-    const boxH = level === 4 ? 196 : 172;
-    const boxY = level === 4 ? 260 : 272;
+    const boxH = level === 4 ? 228 : 204;
+    const boxY = level === 4 ? 248 : 260;
     roundedRect(378, boxY, 524, boxH, 10, "rgba(12, 21, 24, 0.96)", "#9dc98a");
     ctx.textAlign = "center";
     ctx.fillStyle = "#9dc98a";
@@ -2180,14 +2185,24 @@
       ctx.fillText(`CAMPAIGN GRADES  |  ${summary}`, WIDTH / 2, boxY + 138);
     }
 
-    ctx.fillStyle = "#c5d0bf";
-    ctx.font = "12px Segoe UI, sans-serif";
+    const actionBtn = getVictoryActionButton();
+    roundedRect(actionBtn.x, actionBtn.y, actionBtn.w, actionBtn.h, 6, "#2c4a3c", "#9dc98a");
+    ctx.fillStyle = "#eef7ec";
+    ctx.font = "700 12px Segoe UI, sans-serif";
+    ctx.fillText(
+      level < 4 ? `START LEVEL ${nextLevel}` : "REPLAY CAMPAIGN",
+      actionBtn.x + actionBtn.w / 2,
+      actionBtn.y + 21
+    );
+
+    ctx.fillStyle = "#95a399";
+    ctx.font = "10px Segoe UI, sans-serif";
     ctx.fillText(
       level < 4
         ? `Readings equalized  ·  Press ENTER for Level ${nextLevel}`
         : "All 4 turbine chambers online  ·  Press ENTER to replay from Level 1",
       WIDTH / 2,
-      boxY + (level === 4 ? 168 : 144)
+      boxY + (level === 4 ? 210 : 186)
     );
     ctx.textAlign = "left";
   }
@@ -3301,6 +3316,10 @@
     }
     if (gameState === "timeout" && pointInRect(x, y, getTimeoutRestartButton())) {
       startLevel(level);
+      return;
+    }
+    if (gameState === "victory" && pointInRect(x, y, getVictoryActionButton())) {
+      startLevel(level < 4 ? level + 1 : 1);
       return;
     }
 
