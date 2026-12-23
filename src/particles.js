@@ -12,19 +12,22 @@
     }
 
     spawn(opts) {
+      if (!opts || !Number.isFinite(opts.x) || !Number.isFinite(opts.y)) return;
+      if (this.maxParticles <= 0) return;
       if (this.items.length >= this.maxParticles) {
         this.items.shift();
       }
+      const life = Number.isFinite(opts.life) ? Math.max(0.01, opts.life) : 0.6;
       this.items.push({
         x: opts.x,
         y: opts.y,
-        vx: opts.vx || 0,
-        vy: opts.vy || 0,
-        size: opts.size || 2.5,
-        life: opts.life || 0.6,
-        maxLife: opts.life || 0.6,
+        vx: Number.isFinite(opts.vx) ? opts.vx : 0,
+        vy: Number.isFinite(opts.vy) ? opts.vy : 0,
+        size: Number.isFinite(opts.size) ? Math.max(0.5, opts.size) : 2.5,
+        life,
+        maxLife: life,
         color: opts.color || "#e1c47b",
-        gravity: opts.gravity || 0,
+        gravity: Number.isFinite(opts.gravity) ? opts.gravity : 0,
         kind: opts.kind || "dot"
       });
     }
