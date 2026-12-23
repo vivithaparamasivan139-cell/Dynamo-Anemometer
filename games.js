@@ -1452,8 +1452,22 @@
     ctx.fillText(config.subtitle, cardX + 98, cardY + 48);
 
     if (level > 1) {
-      const playerLane = player.y + player.h <= 390 ? "UPPER LANE" : (player.y + player.h <= 490 && level >= 3 ? "MID DECK" : "LOWER LANE");
-      ctx.fillStyle = playerLane === "UPPER LANE" ? "#e1c487" : (playerLane === "MID DECK" ? "#e0a56c" : "#9dc98a");
+      const section = getPlayerSection();
+      const sectorNames = {
+        UPPER: "UPPER LANE",
+        LOWER_WEST: "LOWER-WEST",
+        LOWER_EAST: "LOWER-EAST",
+        SUMP: "SUMP BAY",
+        MID: "MID DECK",
+        GANTRY: "UPPER GANTRY",
+        WEST_PIT: "WEST PIT",
+        CORE: "CORE BRIDGE",
+        EAST_PIT: "EAST PIT"
+      };
+      const playerLane = sectorNames[section] || section;
+      const isUpper = section === "UPPER" || section === "GANTRY" || section === "CORE";
+      const isMid = section === "MID" || section === "WEST_PIT";
+      ctx.fillStyle = isUpper ? "#e1c487" : (isMid ? "#e0a56c" : "#9dc98a");
       ctx.font = "700 8px Segoe UI, sans-serif";
       ctx.fillText(`SECTOR · ${playerLane}`, cardX + 12, cardY + 66);
     } else {
