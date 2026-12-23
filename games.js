@@ -3056,7 +3056,7 @@
     if (!cfg || !cfg.enabled) return;
 
     let anyActiveSpike = false;
-    equipment.forEach((station) => {
+    equipment.forEach((station, stationIndex) => {
       if (station.torqueState === "WARNING") {
         anyActiveSpike = true;
         station.torqueTimer = Math.max(0, station.torqueTimer - delta);
@@ -3072,14 +3072,14 @@
             if (!station.dampened) {
               calibrationProgress = Math.max(0, calibrationProgress - 0.22);
               calibrationGroups.forEach((g) => {
-                if (!g.locked && g.stationIndexes.includes(equipment.indexOf(station))) {
+                if (!g.locked && g.stationIndexes.includes(stationIndex)) {
                   g.progress = Math.max(0, g.progress - 0.25);
                 }
               });
             }
           }
           if (particles) {
-            const sx = station.kind === "tower" ? station.x : station.x;
+            const sx = station.x;
             const sy = station.kind === "tower" ? station.collisionBounds.y + 80 : station.y - 34;
             particles.emitSparks(sx, sy, station.dampened ? 6 : 14, station.dampened ? "#9de0c2" : "#ff8f73");
           }
@@ -3089,7 +3089,7 @@
         anyActiveSpike = true;
         station.torqueTimer = Math.max(0, station.torqueTimer - delta);
         if (particles && Math.random() < delta * 18) {
-          const sx = station.kind === "tower" ? station.x : station.x;
+          const sx = station.x;
           const sy = station.kind === "tower" ? station.collisionBounds.y + 80 : station.y - 34;
           particles.emitSparks(sx, sy, 2, station.dampened ? "#9de0c2" : "#e8b85b");
         }
@@ -3248,7 +3248,7 @@
         torqueCycle.dampenedCount += 1;
         if (audio) audio.playDampen();
         if (particles) {
-          const sx = nearby.kind === "tower" ? nearby.x : nearby.x;
+          const sx = nearby.x;
           const sy = nearby.kind === "tower" ? nearby.collisionBounds.y + 80 : nearby.y - 34;
           particles.emitBurst(sx, sy, 12, "#9de0c2");
         }
