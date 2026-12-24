@@ -66,7 +66,7 @@
       pageTitle: "G0917: Dynamo Anemometer — Level 2",
       difficulty: "MEDIUM",
       mapTitle: "CHAMBER MAP  ·  SPLIT-LANE ROUTES",
-      briefing: "Equalize split-lane arrays while dodging the 3s echo and backspin torque spikes.",
+      briefing: "Equalize split-lane arrays while managing backspin torque spikes.",
       timeLimit: 300,
       playerStart: { x: 44, y: 548 },
       torqueSpikes: {

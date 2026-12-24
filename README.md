@@ -1,6 +1,6 @@
 # G0917: Dynamo Anemometer
 
-A 2D physics-driven platformer set inside hydroelectric turbine pits. Angle cup rotors across flywheel-coil anemometer assemblies, equalize wind-speed gauges across chamber arrays, dampen backspin torque spikes, and evade your 3-second trailing shadow echo.
+A 2D physics-driven platformer set inside hydroelectric turbine pits. Angle cup rotors across flywheel-coil anemometer assemblies, equalize wind-speed gauges across chamber arrays, and dampen backspin torque spikes.
 
 ## Levels (4 Chambers)
 
@@ -13,7 +13,6 @@ A 2D physics-driven platformer set inside hydroelectric turbine pits. Angle cup 
 
 - **Angle-Driven Flywheel-Coil Physics**: Cup rotor alignment continuously drives coil induction efficiency and flywheel inertia (`Z` / `C` to angle toward the golden target).
 - **Wind-Speed Equalization**: Tune station airflow valves (`Q` / `R`) until every station in a calibration group matches within tolerance and holds steady for 2.5 seconds.
-- **3-Second Shadow Echo**: A trailing shadow hazard retraces your path 3.0 seconds behind you. Crossing it interrupts movement and disrupts ongoing calibration locks.
 - **Backspin Torque Spikes**: In Levels 2–4, coils telegraph incoming reverse-torque surges (`⚡`). Press `F` near a warning console to dampen the kick, or re-align quickly after the spike.
 
 ## Controls

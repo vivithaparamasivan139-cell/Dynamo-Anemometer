@@ -104,10 +104,6 @@
       this.scheduleTone(75, 659.25, 0.18, "triangle", 0.07);
     }
 
-    playShadowHit() {
-      this.tone(140, 0.22, "sawtooth", 0.09, 55);
-    }
-
     playVictory() {
       const notes = [392.0, 493.88, 587.33, 783.99];
       notes.forEach((n, idx) => {
