@@ -12,6 +12,8 @@
   const generatorActivationDuration = 3;
   const windTolerance = 0.5;
   const SHADOW_DELAY = 3;
+  const SHADOW_PLAYBACK_RATE = 1.32;
+  const SHADOW_IDLE_CATCHUP_RATE = 2.2;
   const SHADOW_ARM_GRACE = 0.6;
   const HAZARD_INTERRUPT_DURATION = 0.85;
   const HAZARD_RECOVERY_DURATION = 1.65;
@@ -49,6 +51,7 @@
     armed: false,
     armTimer: 0,
     timer: 0,
+    playbackTime: 0,
     trailClock: 0
   };
 
@@ -217,6 +220,7 @@
     shadow.armed = false;
     shadow.armTimer = 0;
     shadow.timer = 0;
+    shadow.playbackTime = 0;
     shadow.trailClock = 0;
     hazard.state = "WARMING";
     hazard.distance = Infinity;
@@ -1309,9 +1313,9 @@
       ctx.restore();
     });
 
-    // Draw incoming path ribbon ahead of shadow (next ~0.45s of delayed playback)
-    const targetTime = shadow.timer - SHADOW_DELAY;
-    const futureSamples = playerHistory.filter((s) => s.time >= targetTime && s.time <= targetTime + 0.45);
+    // Draw incoming path ribbon ahead of shadow (next ~0.55s of playback)
+    const targetTime = shadow.playbackTime;
+    const futureSamples = playerHistory.filter((s) => s.time >= targetTime && s.time <= targetTime + 0.55);
     if (futureSamples.length > 1) {
       ctx.save();
       ctx.beginPath();
@@ -2634,6 +2638,7 @@
     const w = 390;
     const h = 36;
 
+    const echoLag = Math.max(0, shadow.timer - shadow.playbackTime);
     const stateConfig = {
       WARMING: {
         label: "SHADOW ECHO WARMING UP",
@@ -2644,7 +2649,7 @@
         rightText: `IN ${(Math.max(0, SHADOW_DELAY - shadow.timer)).toFixed(1)}s`
       },
       CLEAR: {
-        label: "HAZARD: CLEAR (-3.0s ECHO)",
+        label: `HAZARD: PURSUING (-${echoLag.toFixed(1)}s ECHO)`,
         accent: "#8fa396",
         border: "rgba(164, 177, 151, 0.38)",
         bg: "rgba(14, 23, 27, 0.9)",
@@ -2916,6 +2921,31 @@
     }
   }
 
+  function sampleHistoryAt(targetTime) {
+    let prev = playerHistory[0];
+    let next = playerHistory[playerHistory.length - 1];
+    for (let i = 0; i < playerHistory.length - 1; i += 1) {
+      if (playerHistory[i].time <= targetTime && playerHistory[i + 1].time >= targetTime) {
+        prev = playerHistory[i];
+        next = playerHistory[i + 1];
+        break;
+      }
+    }
+    const span = Math.max(0.0001, next.time - prev.time);
+    const t = Math.max(0, Math.min(1, (targetTime - prev.time) / span));
+    return { prev, next, t };
+  }
+
+  function applyShadowSample(sample, rate = 1) {
+    const { prev, next, t } = sample;
+    shadow.x = prev.x + (next.x - prev.x) * t;
+    shadow.y = prev.y + (next.y - prev.y) * t;
+    shadow.vx = (prev.vx + (next.vx - prev.vx) * t) * rate;
+    shadow.vy = (prev.vy + (next.vy - prev.vy) * t) * rate;
+    shadow.facing = t < 0.5 ? prev.facing : next.facing;
+    shadow.grounded = t < 0.5 ? prev.grounded : next.grounded;
+  }
+
   function updateShadow(delta) {
     shadow.timer += delta;
     playerHistory.push({
@@ -2928,42 +2958,35 @@
       grounded: player.grounded
     });
 
-    const targetTime = shadow.timer - SHADOW_DELAY;
-    // Prune history older than 1.2s before targetTime while retaining bracketing sample
-    while (playerHistory.length > 2 && playerHistory[1].time < targetTime - 1.2) {
-      playerHistory.shift();
-    }
-
-    if (targetTime < 0) {
+    if (shadow.timer < SHADOW_DELAY) {
       shadow.active = false;
+      shadow.playbackTime = 0;
       return;
     }
 
     shadow.active = true;
-    let prev = playerHistory[0];
-    let next = playerHistory[playerHistory.length - 1];
-    for (let i = 0; i < playerHistory.length - 1; i += 1) {
-      if (playerHistory[i].time <= targetTime && playerHistory[i + 1].time >= targetTime) {
-        prev = playerHistory[i];
-        next = playerHistory[i + 1];
-        break;
-      }
+
+    const currentSample = sampleHistoryAt(shadow.playbackTime);
+    const isIdleSegment =
+      Math.abs(currentSample.prev.vx) < 12 &&
+      Math.abs(currentSample.prev.vy) < 12 &&
+      Math.abs(currentSample.next.vx) < 12 &&
+      Math.abs(currentSample.next.vy) < 12;
+    const rate = isIdleSegment ? SHADOW_IDLE_CATCHUP_RATE : SHADOW_PLAYBACK_RATE;
+
+    shadow.playbackTime = Math.min(shadow.timer, shadow.playbackTime + delta * rate);
+    const minKeepTime = Math.min(shadow.playbackTime, shadow.timer - SHADOW_DELAY) - 1.2;
+    while (playerHistory.length > 2 && playerHistory[1].time < minKeepTime) {
+      playerHistory.shift();
     }
 
-    const span = Math.max(0.0001, next.time - prev.time);
-    const t = Math.max(0, Math.min(1, (targetTime - prev.time) / span));
-    shadow.x = prev.x + (next.x - prev.x) * t;
-    shadow.y = prev.y + (next.y - prev.y) * t;
-    shadow.vx = prev.vx + (next.vx - prev.vx) * t;
-    shadow.vy = prev.vy + (next.vy - prev.vy) * t;
-    shadow.facing = t < 0.5 ? prev.facing : next.facing;
-    shadow.grounded = t < 0.5 ? prev.grounded : next.grounded;
+    applyShadowSample(sampleHistoryAt(shadow.playbackTime), rate);
 
     // Update fading afterimage trail
     shadowTrail.forEach((ghost) => { ghost.age += delta; });
     shadowTrail = shadowTrail.filter((ghost) => ghost.age < 0.36);
     shadow.trailClock += delta;
-    if (shadow.trailClock >= 0.06) {
+    if (shadow.trailClock >= 0.045) {
       shadow.trailClock = 0;
       shadowTrail.push({
         x: shadow.x,
@@ -3006,6 +3029,11 @@
     player.vy = -210;
     player.grounded = false;
     player.jumpBufferTimer = 0;
+
+    // Discharge shadow echo back to 3.0s behind so it resumes pursuing without spawn-camping
+    shadow.playbackTime = Math.max(0, shadow.timer - SHADOW_DELAY);
+    applyShadowSample(sampleHistoryAt(shadow.playbackTime), 1);
+    shadowTrail = [];
 
     // Disrupt ongoing calibration hold when intercepted by the shadow
     calibrationProgress = 0;
