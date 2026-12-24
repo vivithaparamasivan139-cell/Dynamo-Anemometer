@@ -53,6 +53,11 @@
         assert(Boolean(cfg), `Level ${lvl} exists`);
         if (!cfg) return;
 
+        assert(cfg.timeLimit === 300, `Level ${lvl} timeLimit is 300s (5 min)`);
+        cfg.calibrationGroups.forEach((g) => {
+          assert(g.deadline === 300, `Level ${lvl} group ${g.name} deadline is 300s (5 min)`);
+        });
+
         const stationCount = cfg.towers.length + cfg.standaloneRotors.length;
         assert(stationCount >= 3, `Level ${lvl} has ${stationCount} stations`);
         assert(cfg.towerSettings.length === cfg.towers.length, `Level ${lvl} towerSettings matches towers count`);

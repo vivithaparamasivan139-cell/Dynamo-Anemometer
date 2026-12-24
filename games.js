@@ -84,8 +84,8 @@
   let lastCalibrationReady = false;
   let gameState = "playing";
   let generatorActivationTime = 0;
-  let timeRemaining = 65;
-  let totalTimeLimit = 65;
+  let timeRemaining = 300;
+  let totalTimeLimit = 300;
   let timeoutReason = "";
   let showGuide = false;
   const levelStats = {};
@@ -170,7 +170,7 @@
     calibrationProgress = 0;
     lastCalibrationReady = false;
     generatorActivationTime = 0;
-    totalTimeLimit = config.timeLimit || 65;
+    totalTimeLimit = config.timeLimit || 300;
     timeRemaining = totalTimeLimit;
     timeoutReason = "";
     platforms = config.platforms;
