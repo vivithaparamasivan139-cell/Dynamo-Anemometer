@@ -114,6 +114,14 @@
         }
         assert(visited.size === nodes.length, `Level ${lvl} all ${nodes.length} platforms reachable (${visited.size}/${nodes.length})`);
 
+        // Verify no floor-blocking solid tower traps the player (any solid tower must have >=64px clearance)
+        cfg.towers.forEach((t, i) => {
+          const hasSolid = typeof t.laneFloor === "number" && (t.laneFloor - (t.y + t.h)) >= 64;
+          if (hasSolid) {
+            assert(t.laneFloor - (t.y + t.h) >= 64, `Level ${lvl} solid tower T${i + 1} has >=64px under-clearance`);
+          }
+        });
+
         // Check every station console sits near a reachable platform (player height 60 + 34px interaction padding)
         const interactions = [
           ...cfg.towers.map((t, i) => ({

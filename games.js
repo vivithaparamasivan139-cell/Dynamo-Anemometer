@@ -70,6 +70,7 @@
       x: config.x,
       y: config.y,
       collisionBounds: config.collisionBounds || null,
+      solidBounds: config.solidBounds || null,
       interactionBounds: config.interactionBounds,
       gaugePos: config.gaugePos || null,
       active: true,
@@ -93,11 +94,13 @@
   function buildLevelEquipment(config) {
     const towerStations = config.towers.map((tower, index) => {
       const setting = config.towerSettings[index];
+      const hasUnderClearance = typeof tower.laneFloor === "number" && (tower.laneFloor - (tower.y + tower.h)) >= 64;
       return createStation({
         kind: "tower",
         x: tower.x + tower.w / 2,
         y: tower.y + tower.h - 39,
         collisionBounds: tower,
+        solidBounds: hasUnderClearance ? tower : null,
         interactionBounds: {
           x: tower.x - 30,
           y: setting.interactionY === undefined ? tower.y + tower.h - 100 : setting.interactionY,
@@ -2481,7 +2484,7 @@
     player.vx *= player.speed;
     if (player.vx !== 0) player.facing = Math.sign(player.vx);
 
-    const solidTowers = equipment.map((station) => station.collisionBounds).filter(Boolean);
+    const solidTowers = equipment.map((station) => station.solidBounds).filter(Boolean);
     const solidPlatforms = platforms.filter((platform) => platform.solid);
     const solidObstacles = [...solidTowers, ...solidPlatforms, ...bulkheads];
 
