@@ -114,6 +114,19 @@
         }
         assert(visited.size === nodes.length, `Level ${lvl} all ${nodes.length} platforms reachable (${visited.size}/${nodes.length})`);
 
+        // Verify no solid platform pinches a lower platform with <60px player head clearance
+        cfg.platforms.filter((p) => p.solid).forEach((solidPlat) => {
+          const solidBottom = solidPlat.y + solidPlat.h;
+          cfg.platforms.forEach((other) => {
+            if (other === solidPlat || other.y <= solidPlat.y) return;
+            const overlapsX = other.x < solidPlat.x + solidPlat.w && other.x + other.w > solidPlat.x;
+            if (overlapsX) {
+              const gap = other.y - solidBottom;
+              assert(gap >= 60, `Level ${lvl} clearance under solid deck y=${solidPlat.y} above y=${other.y} is ${gap}px (>=60px)`);
+            }
+          });
+        });
+
         // Verify no floor-blocking solid tower traps the player (any solid tower must have >=64px clearance)
         cfg.towers.forEach((t, i) => {
           const hasSolid = typeof t.laneFloor === "number" && (t.laneFloor - (t.y + t.h)) >= 64;

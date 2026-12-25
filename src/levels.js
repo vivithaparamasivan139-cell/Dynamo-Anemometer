@@ -92,9 +92,10 @@
         { x: 350, y: 312, w: 185, h: 18, lane: "upper", hasRail: true },
         { x: 115, y: 312, w: 175, h: 18, lane: "upper", hasRail: true },
         { x: 838, y: 286, w: 138, h: 18, lane: "upper", hasRail: true },
+        // East under-deck stepway (interconnects Lower-East Coupler Bay <-> Upper Transfer Lane via East hatch)
         { x: 735, y: 542, w: 175, h: 20, lane: "lower" },
         { x: 945, y: 482, w: 150, h: 20, lane: "riser" },
-        { x: 1150, y: 420, w: 118, h: 20, lane: "riser" }
+        { x: 1150, y: 444, w: 118, h: 20, lane: "riser" }
       ],
       bulkheads: [
         { x: 590, y: 382, w: 22, h: 226 }
@@ -190,7 +191,7 @@
       trussXs: [635, 815, 1005, 1160],
       riserLines: [
         { x1: 455, y1: 544, x2: 588, y2: 368, width: 3.5 },
-        { x1: 945, y1: 542, x2: 1150, y2: 420, width: 3 }
+        { x1: 945, y1: 542, x2: 1150, y2: 444, width: 3 }
       ],
       archLabels: [
         { text: "UPPER TRANSFER LANE", x: 846, y: 351, color: "#b49a67" },
@@ -240,7 +241,7 @@
         { x: 620, y: 458, w: 200, h: 20, lane: "mid", hasRail: true },
         { x: 1000, y: 458, w: 185, h: 20, lane: "mid", hasRail: true },
         // Mid-to-Gantry risers
-        { x: 545, y: 380, w: 105, h: 18, lane: "riser" },
+        { x: 545, y: 386, w: 105, h: 18, lane: "riser" },
         { x: 1055, y: 380, w: 110, h: 18, lane: "riser" },
         // Upper Gantry
         { x: 585, y: 304, w: 245, h: 20, lane: "upper", hasRail: true, solid: true },
