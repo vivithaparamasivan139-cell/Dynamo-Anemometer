@@ -95,7 +95,8 @@
         // East under-deck stepway (interconnects Lower-East Coupler Bay <-> Upper Transfer Lane via East hatch)
         { x: 735, y: 542, w: 175, h: 20, lane: "lower" },
         { x: 945, y: 482, w: 150, h: 20, lane: "riser" },
-        { x: 1150, y: 444, w: 118, h: 20, lane: "riser" }
+        { x: 1150, y: 444, w: 118, h: 20, lane: "riser" },
+        { x: 1192, y: 392, w: 78, h: 18, lane: "riser" }
       ],
       bulkheads: [
         { x: 590, y: 382, w: 22, h: 226 }

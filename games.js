@@ -2229,7 +2229,7 @@
         remaining,
         routeText: "CLIMB EAST STEPWAY ▲ TO UPPER LANE",
         routeColor: "#d28b68",
-        nextAnchor: { x: 1210, y: 416, label: "▲ UPPER LANE" }
+        nextAnchor: { x: 1228, y: 376, label: "▲ UPPER LANE" }
       };
     }
     if (nextSection === "LOWER_EAST") {
